@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarkOS — Mark II</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%2338bdf8' stroke-width='8' opacity='.5'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Экран загрузки ===== -->
+<div id="boot">
+  <div class="reactor boot-reactor">
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".3"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="currentColor" stroke-width="5" opacity=".65" stroke-dasharray="16 9"/>
+      <circle cx="50" cy="50" r="21" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".85"/>
+      <circle cx="50" cy="50" r="10" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="boot-title">STARK<span>OS</span></div>
+  <div class="boot-bar"><div class="boot-fill" id="boot-fill"></div></div>
+  <div class="boot-hint" id="boot-hint">Инициализация дугового реактора…</div>
+</div>
+
+<!-- ===== Экран выключения ===== -->
+<div id="off" class="hidden">
+  <button id="power-on" title="Включить">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>
+    </svg>
+  </button>
+  <div class="off-text">Система выключена. Кнопка прямо над этой надписью — справишься.</div>
+</div>
+
+<!-- ===== Рабочий стол ===== -->
+<div id="desktop">
+  <div id="icons"></div>
+</div>
+
+<!-- ===== Меню «Пуск» ===== -->
+<div id="start-menu" class="hidden">
+  <div class="sm-head">
+    <div class="reactor sm-reactor">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="3" opacity=".3"/>
+        <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="6" opacity=".65" stroke-dasharray="15 9"/>
+        <circle cx="50" cy="50" r="12" fill="currentColor"/>
+      </svg>
+    </div>
+    <div>
+      <div class="sm-os">StarkOS</div>
+      <div class="sm-ver">Mark II · сборка 2.0.0</div>
+    </div>
+  </div>
+  <div class="sm-apps" id="sm-apps"></div>
+  <div class="sm-foot">
+    <div class="sm-user">
+      <span class="sm-avatar">👤</span>
+      <span id="sm-username">Любочка</span>
+    </div>
+    <div class="sm-power">
+      <button id="btn-reboot" title="Перезагрузка">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/>
+        </svg>
+      </button>
+      <button id="btn-off" title="Выключение">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Контекстное меню ===== -->
+<div id="ctx-menu" class="hidden"></div>
+
+<!-- ===== Уведомления ===== -->
+<div id="toasts"></div>
+
+<!-- ===== Панель задач ===== -->
+<div id="taskbar">
+  <button id="start-btn" title="Пуск">
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="8" opacity=".7" stroke-dasharray="14 9"/>
+      <circle cx="50" cy="50" r="13" fill="currentColor"/>
+    </svg>
+  </button>
+  <div id="task-items"></div>
+  <div id="tray">
+    <div id="clock">
+      <div id="clock-time">--:--</div>
+      <div id="clock-date">…</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/wm.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/apps2.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
